@@ -1,9 +1,23 @@
 @import "tailwindcss";
 
-@theme {
+:root {
   --color-primary: #F7A445;
   --color-secondary: #ADB1FF;
+  --color-text: #1A1A2E;
+  --color-background: #F5F5F7;
+  --color-background-secondary: #FFFFFF;
+}
+
+.dark {
   --color-text: #FFFFFFDE;
   --color-background: #040418;
   --color-background-secondary: #060623;
+}
+
+@theme inline {
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-text: var(--color-text);
+  --color-background: var(--color-background);
+  --color-background-secondary: var(--color-background-secondary);
 }
