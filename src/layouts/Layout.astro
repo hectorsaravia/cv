@@ -3,13 +3,25 @@ import "../styles/global.css";
 ---
 
 <!doctype html>
-<html lang="en" class="m-0 h-full w-full bg-background text-text">
+<html lang="es" class="m-0 h-full w-full bg-background text-text dark">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
 		<title>Héctor Saravia — CV</title>
+		<script is:inline>
+			(function () {
+				try {
+					var stored = localStorage.getItem('theme');
+					var theme = stored ?? 'dark';
+					var isDark = theme === 'dark';
+					var el = document.documentElement;
+					el.classList.toggle('dark', isDark);
+					el.setAttribute('data-theme', theme);
+				} catch (e) {}
+			})();
+		</script>
 	</head>
 	<body class="m-0 h-full w-full">
 		<slot />

@@ -1,11 +1,62 @@
 ---
+const logoLight = "/HS-dark.png";
+const logoDark = "/HS.png";
 ---
-<nav class="fixed top-0 z-50 w-full backdrop-blur-sm">
-  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 sm:px-6 lg:px-8">
-    <div class="flex items-center space-x-4">
-      <a href="#about" class="text-sm text-secondary hover:text-accent">Acerca</a>
-      <a href="#projects" class="text-sm text-secondary hover:text-accent">Proyectos</a>
-      <a href="#contact" class="text-sm text-secondary hover:text-accent">Contacto</a>
-    </div>
-  </div>
+
+<nav class="fixed top-0 z-50 w-full backdrop-blur-sm border-b-2 border-primary">
+	<div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 sm:px-6 lg:px-8">
+		<a href="#about" class="flex items-center">
+			<img
+				id="brand-logo"
+				src={logoDark}
+				alt="Logo"
+				class="h-10 w-10"
+				data-light-src={logoLight}
+				data-dark-src={logoDark}
+			/>
+		</a>
+		<div class="flex items-center gap-4">
+			<a href="#about" class="text-sm text-secondary hover:text-accent">Acerca</a>
+			<a href="#projects" class="text-sm text-secondary hover:text-accent">Proyectos</a>
+			<a href="#contact" class="text-sm text-secondary hover:text-accent">Contacto</a>
+			<button
+				id="theme-toggle"
+				type="button"
+				aria-label="Cambiar tema (claro/oscuro)"
+				class="ml-2 inline-flex h-8 w-8 items-center justify-center rounded-md border border-secondary/30 text-secondary transition hover:border-primary hover:text-primary"
+			>
+				<svg data-sun class="h-5 w-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<circle cx="12" cy="12" r="4" />
+					<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+				</svg>
+				<svg data-moon class="hidden h-5 w-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+				</svg>
+			</button>
+		</div>
+	</div>
 </nav>
+
+<script>
+	const toggle = document.getElementById('theme-toggle');
+	const logo = document.getElementById('brand-logo');
+	const html = document.documentElement;
+
+	const sync = () => {
+		const isDark = html.classList.contains('dark');
+		html.setAttribute('data-theme', isDark ? 'dark' : 'light');
+		localStorage.setItem('theme', isDark ? 'dark' : 'light');
+		if (logo) {
+			logo.src = isDark
+				? logo.dataset.darkSrc
+				: logo.dataset.lightSrc;
+		}
+	};
+
+	toggle?.addEventListener('click', () => {
+		html.classList.toggle('dark');
+		sync();
+	});
+
+	sync();
+</script>
