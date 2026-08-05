@@ -1,0 +1,59 @@
+---
+import SingularExperience from "./SingularExperience.astro";
+
+const experiences = [
+  {
+    name: "Práctica Profesional 1",
+    organisation: "Ricardo Rodríguez & Cía Ltda",
+    location: "Santiago, Chile",
+    start: "febrero 2022",
+    datetime_start: "2022-02-01",
+    end: "abril 2022",
+    datetime_end: "2022-04-01",
+    logo: "/rr_logo.webp",
+  },
+  {
+    name: "Práctica Profesional 2",
+    organisation: "DYATEC",
+    location: "Remoto",
+    start: "octubre 2022",
+    datetime_start: "2022-10-01",
+    end: "diciembre 2022",
+    datetime_end: "2022-12-01",
+    logo: "/dyatec_logo.webp",
+  },
+  {
+    name: "Desarrollador Freelance",
+    organisation: "DYATEC",
+    location: "Remoto",
+    start: "julio 2023",
+    datetime_start: "2023-07-01",
+    end: "marzo 2024",
+    datetime_end: "2022-03-01",
+    logo: "/dyatec_logo.webp",
+  },
+  {
+    name: "Desarrollador Full-Stack",
+    organisation: "DYATEC",
+    location: "Remoto",
+    start: "abril 2024",
+    datetime_start: "2024-04-01",
+    end: "presente",
+    datetime_end: new Date().toISOString().split("T")[0],
+    logo: "/dyatec_logo.webp",
+  },
+];
+---
+
+<section class="flex min-h-screen flex-col justify-evenly" id="experience">
+  <div class="flex flex-col justify-center items-center gap-4">
+    <h1 class="mb-4 text-2xl font-semibold text-primary">
+      Experiencia<span class="text-secondary">.</span>
+    </h1>
+  </div>
+  <div class="mx-auto max-w-2xl px-4 pb-16">
+    {experiences.map((experience) => (
+      <SingularExperience {...experience} />
+    ))}
+  </div>
+</section>
