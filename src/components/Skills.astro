@@ -1,0 +1,56 @@
+---
+import SingularSkill from "./SingularSkill.astro";
+import cssLogo from "../icons/css.svg?raw";
+import htmlLogo from "../icons/html-5-svgrepo-com.svg?raw";
+import javascriptLogo from "../icons/javascript-svgrepo-com.svg?raw";
+import phpLogo from "../icons/php-svgrepo-com.svg?raw";
+import pythonLogo from "../icons/python-svgrepo-com.svg?raw";
+import typescriptLogo from "../icons/typescript-svgrepo-com.svg?raw";
+
+const skills = [
+  {
+    title: "Lenguajes de Programación",
+    items: [
+      {
+        name: "JavaScript",
+        logo: javascriptLogo,
+      },
+      {
+        name: "TypeScript",
+        logo: typescriptLogo,
+      },
+      {
+        name: "PHP",
+        logo: phpLogo,
+      },
+      {
+        name: "Python",
+        logo: pythonLogo,
+      },
+      {
+        name: "HTML",
+        logo: htmlLogo,
+      },
+      {
+        name: "CSS",
+        logo: cssLogo,
+      },
+    ]
+  }
+];
+---
+
+<section class="flex min-h-screen flex-col justify-evenly" id="skills">
+  <div class="flex flex-col justify-center items-center gap-4">
+    <h1 class="mb-4 text-2xl font-semibold text-primary">
+      Habilidades<span class="text-secondary">.</span>
+    </h1>
+  </div>
+  <div class="mx-auto w-full px-4 pb-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mx-auto px-4 pb-16">
+      {skills.map((skill) => (
+        <SingularSkill {...skill} />
+      ))}
+    </div>
+  </div>
+</section>
