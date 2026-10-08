@@ -1,0 +1,22 @@
+---
+const { logo, name, issuer, date, datetime, link } = Astro.props;
+---
+<div class="grid grid-cols-3 gap-4 mx-2 my-4 rounded-md p-4 bg-linear-to-b from-background to-background-secondary h-50">
+  <div class="col-span-1 flex items-center justify-center">
+    <div class="w-20 h-20">
+      <Fragment set:html={logo} />
+    </div>
+  </div>
+  <div class="col-span-2 flex flex-col space-y-1 justify-evenly">
+    <h3 class="text-lg font-bold text-primary">{name}</h3>
+    <div class="flex flex-col space-y-1">
+      <p>{issuer}</p>
+      {date && <p class="text-sm"><time datetime={datetime ?? date}>{date}</time></p>}
+      {link && (
+        <a href={link} target="_blank" rel="noopener noreferrer" class="text-blue-500 hover:underline">
+          Ver certificación
+        </a>
+      )}
+    </div>
+  </div>
+</div>
