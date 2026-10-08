@@ -16,9 +16,12 @@ const logoDark = "/HS.png";
 			/>
 		</a>
 		<div class="flex items-center gap-4">
-			<a href="#about" class="text-sm text-secondary hover:text-accent">Acerca</a>
-			<a href="#experience" class="text-sm text-secondary hover:text-accent">Experiencia</a>
-			<a href="#skills" class="text-sm text-secondary hover:text-accent">Habilidades</a>
+			<div class="hidden items-center gap-4 md:flex">
+				<a href="#about" class="text-sm text-secondary hover:text-accent">Acerca</a>
+				<a href="#experience" class="text-sm text-secondary hover:text-accent">Experiencia</a>
+				<a href="#skills" class="text-sm text-secondary hover:text-accent">Habilidades</a>
+				<a href="#certifications" class="text-sm text-secondary hover:text-accent">Certificaciones</a>
+			</div>
 			<button
 				id="theme-toggle"
 				type="button"
@@ -33,9 +36,49 @@ const logoDark = "/HS.png";
 					<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
 				</svg>
 			</button>
+			<button
+				id="menu-toggle"
+				type="button"
+				aria-label="Abrir menú"
+				aria-controls="mobile-menu"
+				aria-expanded="false"
+				class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-secondary/30 text-secondary transition hover:border-primary hover:text-primary md:hidden"
+			>
+				<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M4 6h16M4 12h16M4 18h16" />
+				</svg>
+			</button>
 		</div>
 	</div>
 </nav>
+
+<div id="menu-backdrop" class="fixed inset-0 z-[55] hidden bg-black/50 md:hidden"></div>
+
+<aside
+	id="mobile-menu"
+	aria-hidden="true"
+	class="fixed top-0 right-0 z-[60] flex h-full w-64 translate-x-full flex-col border-l-2 border-primary bg-background backdrop-blur-sm transition-transform duration-300 md:hidden"
+>
+	<div class="flex items-center justify-between border-b border-secondary/30 px-4 py-2">
+		<span class="text-sm font-semibold text-primary">Menú</span>
+		<button
+			id="menu-close"
+			type="button"
+			aria-label="Cerrar menú"
+			class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-secondary/30 text-secondary transition hover:border-primary hover:text-primary"
+		>
+			<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M6 6l12 12M18 6L6 18" />
+			</svg>
+		</button>
+	</div>
+	<div class="flex flex-col px-4 py-2">
+		<a href="#about" class="py-3 text-sm text-secondary hover:text-accent">Acerca</a>
+		<a href="#experience" class="py-3 text-sm text-secondary hover:text-accent">Experiencia</a>
+		<a href="#skills" class="py-3 text-sm text-secondary hover:text-accent">Habilidades</a>
+		<a href="#certifications" class="py-3 text-sm text-secondary hover:text-accent">Certificaciones</a>
+	</div>
+</aside>
 
 <script>
 	const toggle = document.getElementById('theme-toggle');
@@ -62,4 +105,35 @@ const logoDark = "/HS.png";
 	});
 
 	sync();
+
+	const menuToggle = document.getElementById('menu-toggle');
+	const menuClose = document.getElementById('menu-close');
+	const menuBackdrop = document.getElementById('menu-backdrop');
+	const mobileMenu = document.getElementById('mobile-menu');
+
+	const openMenu = () => {
+		mobileMenu?.classList.remove('translate-x-full');
+		mobileMenu?.classList.add('translate-x-0');
+		mobileMenu?.setAttribute('aria-hidden', 'false');
+		menuBackdrop?.classList.remove('hidden');
+		menuToggle?.setAttribute('aria-expanded', 'true');
+	};
+
+	const closeMenu = () => {
+		mobileMenu?.classList.add('translate-x-full');
+		mobileMenu?.classList.remove('translate-x-0');
+		mobileMenu?.setAttribute('aria-hidden', 'true');
+		menuBackdrop?.classList.add('hidden');
+		menuToggle?.setAttribute('aria-expanded', 'false');
+	};
+
+	menuToggle?.addEventListener('click', openMenu);
+	menuClose?.addEventListener('click', closeMenu);
+	menuBackdrop?.addEventListener('click', closeMenu);
+	mobileMenu?.querySelectorAll('a').forEach((link) => {
+		link.addEventListener('click', closeMenu);
+	});
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape') closeMenu();
+	});
 </script>
