@@ -22,3 +22,43 @@
   --color-background-secondary: var(--color-background-secondary);
   --spacing: 0.25rem;
 }
+
+/* Contenido Markdown renderizado desde content collections */
+.cv-prose > :first-child {
+  margin-top: 0;
+}
+
+.cv-prose ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.cv-prose ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.cv-prose p {
+  margin-block: 0.25rem;
+}
+
+.cv-prose a {
+  color: var(--color-secondary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cv-prose a:hover {
+  color: var(--color-primary);
+}
+
+.cv-prose strong {
+  font-weight: 600;
+  color: var(--color-primary);
+}
