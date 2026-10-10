@@ -1,5 +1,71 @@
 ---
 import "../styles/global.css";
+import {
+  ALMA_MATER,
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  JOB_TITLE,
+  KNOWS_ABOUT,
+  LOCALE,
+  OG_IMAGE_ALT,
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_PATH,
+  OG_IMAGE_WIDTH,
+  SAME_AS,
+  SITE_NAME,
+} from "../lib/seo";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = DEFAULT_TITLE, description = DEFAULT_DESCRIPTION } = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
+canonicalURL.hash = "";
+canonicalURL.search = "";
+
+const origin = canonicalURL.origin;
+const ogImageURL = new URL(OG_IMAGE_PATH, canonicalURL);
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${origin}/#website`,
+      url: origin,
+      name: SITE_NAME,
+      inLanguage: "es",
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${canonicalURL.href}#webpage`,
+      url: canonicalURL.href,
+      name: title,
+      description,
+      inLanguage: "es",
+      isPartOf: { "@id": `${origin}/#website` },
+      about: { "@id": `${canonicalURL.href}#person` },
+      mainEntity: { "@id": `${canonicalURL.href}#person` },
+    },
+    {
+      "@type": "Person",
+      "@id": `${canonicalURL.href}#person`,
+      name: SITE_NAME,
+      url: canonicalURL.href,
+      image: ogImageURL.href,
+      jobTitle: JOB_TITLE,
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: ALMA_MATER,
+      },
+      knowsAbout: [...KNOWS_ABOUT],
+      sameAs: [...SAME_AS],
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -8,8 +74,36 @@ import "../styles/global.css";
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" href="/favicon.ico" />
+		<link rel="canonical" href={canonicalURL.href} />
+		<link rel="sitemap" href="/sitemap-index.xml" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Héctor Saravia — CV</title>
+		<meta name="description" content={description} />
+		<meta name="robots" content="index, follow, max-image-preview:large" />
+		<meta name="author" content={SITE_NAME} />
+		<meta name="theme-color" content="#040418" />
+		<title>{title}</title>
+
+		<meta property="og:type" content="profile" />
+		<meta property="og:locale" content={LOCALE} />
+		<meta property="og:site_name" content={SITE_NAME} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalURL.href} />
+		<meta property="og:image" content={ogImageURL.href} />
+		<meta property="og:image:alt" content={OG_IMAGE_ALT} />
+		<meta property="og:image:width" content={String(OG_IMAGE_WIDTH)} />
+		<meta property="og:image:height" content={String(OG_IMAGE_HEIGHT)} />
+		<meta property="profile:first_name" content="Héctor" />
+		<meta property="profile:last_name" content="Saravia" />
+
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImageURL.href} />
+		<meta name="twitter:image:alt" content={OG_IMAGE_ALT} />
+
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+
 		<script is:inline>
 			(function () {
 				try {
