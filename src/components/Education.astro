@@ -1,0 +1,21 @@
+---
+import { getCollection } from "astro:content";
+import SingularEducation from "./SingularEducation.astro";
+
+const education = (await getCollection("education")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<section class="flex flex-col" id="education">
+  <div class="flex flex-col justify-center items-center gap-4">
+    <h1 class="mb-4 text-2xl font-semibold text-primary">
+      Educación<span class="text-secondary">.</span>
+    </h1>
+  </div>
+  <div class="mx-auto max-w-2xl px-4 pb-16">
+    {education.map((entry) => (
+      <SingularEducation entry={entry} />
+    ))}
+  </div>
+</section>
