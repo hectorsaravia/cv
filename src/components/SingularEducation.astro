@@ -1,0 +1,47 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+
+interface Props {
+  entry: CollectionEntry<"education">;
+}
+
+const { entry } = Astro.props;
+const { logo, name, organisation, location, datetimeStart, start, datetimeEnd, end } =
+  entry.data;
+
+const hasBody = Boolean(entry.body?.trim());
+const { Content } = hasBody ? await render(entry) : { Content: null };
+
+const toISODate = (date: Date) => date.toISOString().slice(0, 10);
+---
+<div class="grid grid-cols-3 gap-4 mx-2 my-4 rounded-md p-4 bg-linear-to-b from-background to-background-secondary">
+  <img
+    src={logo}
+    alt={organisation}
+    class="col-span-1 w-full h-full object-contain invert dark:invert-0"
+  />
+  <div class="col-span-2 flex flex-col space-y-1 justify-evenly">
+    <h3 class="text-lg font-bold text-balance text-primary">{name}</h3>
+    <div class="flex flex-col space-y-1">
+      <p>{organisation} · {location}</p>
+      <p class="text-sm">
+        {start && datetimeStart ? (
+          <>
+            <time datetime={toISODate(datetimeStart)}>{start}</time>
+            {" - "}
+          </>
+        ) : null}
+        {datetimeEnd ? (
+          <time datetime={toISODate(datetimeEnd)}>{end}</time>
+        ) : (
+          end
+        )}
+      </p>
+    </div>
+    {hasBody && Content ? (
+      <div class="cv-prose text-sm">
+        <Content />
+      </div>
+    ) : null}
+  </div>
+</div>
