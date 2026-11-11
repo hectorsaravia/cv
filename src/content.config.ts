@@ -27,4 +27,14 @@ const education = defineCollection({
   schema: roleEntry,
 });
 
-export const collections = { experience, education };
+const projects = defineCollection({
+  loader: glob({ base: "./src/content/projects", pattern: "**/*.md" }),
+  schema: z.object({
+    name: z.string(),
+    description: z.string(),
+    tech: z.array(z.string()).min(1),
+    order: z.number(),
+  }),
+});
+
+export const collections = { experience, education, projects };
