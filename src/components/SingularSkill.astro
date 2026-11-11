@@ -1,7 +1,7 @@
 ---
 interface Props {
   title: string;
-  items: { name: string; logo: string }[];
+  items: readonly { name: string; logo: string }[];
 }
 
 const { title, items } = Astro.props;
