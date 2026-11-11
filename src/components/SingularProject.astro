@@ -1,0 +1,42 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import { techIcons, isTechName } from "../lib/tech-icons";
+
+interface Props {
+  entry: CollectionEntry<"projects">;
+}
+
+const { entry } = Astro.props;
+const { name, description, tech } = entry.data;
+
+const technologies = tech.map((techName) => {
+  if (!isTechName(techName)) {
+    throw new Error(
+      `Proyecto "${entry.id}": tecnologia desconocida "${techName}". Agregala en src/lib/tech-icons.ts.`,
+    );
+  }
+  return { name: techName, logo: techIcons[techName] };
+});
+
+const hasBody = Boolean(entry.body?.trim());
+const { Content } = hasBody ? await render(entry) : { Content: null };
+---
+<article class="flex flex-col space-y-3 mx-2 my-4 rounded-md p-4 bg-linear-to-b from-background to-background-secondary">
+  <h3 class="text-lg font-bold text-balance text-primary">{name}</h3>
+  <p>{description}</p>
+  {hasBody && Content ? (
+    <div class="cv-prose text-sm">
+      <Content />
+    </div>
+  ) : null}
+  <ul class="flex flex-wrap gap-3" aria-label="Tecnologías">
+    {technologies.map((item) => (
+      <li class="flex items-center gap-1">
+        <span class="w-6 h-6" aria-hidden="true">
+          <Fragment set:html={item.logo} />
+        </span>
+        <span class="text-xs">{item.name}</span>
+      </li>
+    ))}
+  </ul>
+</article>
