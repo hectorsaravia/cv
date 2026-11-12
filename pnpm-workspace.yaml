@@ -1,0 +1,13 @@
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true
+
+# Security floors for transitive deps (pnpm audit, 2026-11-12)
+overrides:
+  zod@<4.6.6: ^4.6.6
+  undici@>=8.0.0 <8.12.2: ^8.12.2
+  fast-uri@<3.1.9: ^3.1.9
+  # keep emnapi on stable 1.x (2.0 beta peer breaks astro check)
+  '@emnapi/core': ^1.11.3
+  '@emnapi/runtime': ^1.11.3
