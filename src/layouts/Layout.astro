@@ -14,6 +14,7 @@ import {
   SAME_AS,
   SITE_NAME,
 } from "../lib/seo";
+import themeInitScript from "../scripts/theme-init.js?raw";
 
 interface Props {
   title?: string;
@@ -69,14 +70,13 @@ const structuredData = {
 ---
 
 <!doctype html>
-<html lang="es" class="m-0 h-full w-full bg-background text-text dark">
+<html lang="es" class="m-0 h-full w-full scroll-pt-16 bg-background text-text dark">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" href="/favicon.ico" />
 		<link rel="canonical" href={canonicalURL.href} />
 		<link rel="sitemap" href="/sitemap-index.xml" />
-		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
 		<meta name="robots" content="index, follow, max-image-preview:large" />
 		<meta name="author" content={SITE_NAME} />
@@ -104,20 +104,9 @@ const structuredData = {
 
 		<script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
-		<script is:inline>
-			(function () {
-				try {
-					var stored = localStorage.getItem('theme');
-					var theme = stored ?? 'dark';
-					var isDark = theme === 'dark';
-					var el = document.documentElement;
-					el.classList.toggle('dark', isDark);
-					el.setAttribute('data-theme', theme);
-				} catch (e) {}
-			})();
-		</script>
+		<script is:inline set:html={themeInitScript} />
 	</head>
-	<body class="m-0 h-full w-full">
+	<body class="m-0 h-full w-full overflow-x-clip">
 		<slot />
 	</body>
 </html>

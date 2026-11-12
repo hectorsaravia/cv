@@ -1,17 +1,8 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "cv",
-  "main": "@astrojs/cloudflare/entrypoints/server",
   "compatibility_date": "2026-06-05",
   "assets": {
-    "directory": "./dist",
-    "binding": "ASSETS"
-  },
-  "observability": {
-    "logs": {
-      "enabled": true,
-      "invocation_logs": true,
-      "persist": true
-    }
-  },
+    "directory": "./dist"
+  }
 }

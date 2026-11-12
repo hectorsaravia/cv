@@ -13,9 +13,9 @@ const { Content } = await render(entry);
 
 const toISODate = (date: Date) => date.toISOString().slice(0, 10);
 ---
-<div class="grid grid-cols-3 gap-4 mx-2 my-4 rounded-md p-4 bg-linear-to-b from-background to-background-secondary">
-  <img src={logo} alt={name} class="col-span-1 w-full h-full object-contain" />
-  <div class="col-span-2 flex flex-col space-y-1 justify-evenly">
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mx-2 my-4 rounded-md p-4 bg-linear-to-b from-background to-background-secondary">
+  <img src={logo} alt={name} class="sm:col-span-1 h-16 w-auto max-w-32 sm:h-full sm:w-full sm:max-w-none object-contain object-left sm:object-center" />
+  <div class="sm:col-span-2 flex flex-col space-y-1 justify-evenly">
     <h3 class="text-lg font-bold text-primary">{name}</h3>
     <div class="flex flex-col space-y-1">
       <p class="">{organisation} · {location}</p>
