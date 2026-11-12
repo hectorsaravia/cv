@@ -59,7 +59,7 @@ const logoDark = "/HS.png";
 <aside
 	id="mobile-menu"
 	aria-hidden="true"
-	class="fixed top-0 right-0 z-[60] flex h-full w-64 translate-x-full flex-col border-l-2 border-primary bg-background backdrop-blur-sm transition-transform duration-300 md:hidden"
+	class="invisible fixed top-0 right-0 z-[60] flex h-full w-64 translate-x-full flex-col border-l-2 border-primary bg-background backdrop-blur-sm transition-[transform,visibility] duration-300 md:hidden"
 >
 	<div class="flex items-center justify-between border-b border-secondary/30 px-4 py-2">
 		<span class="text-sm font-semibold text-primary">Menú</span>
@@ -117,6 +117,7 @@ const logoDark = "/HS.png";
 
 	const openMenu = () => {
 		mobileMenu?.classList.remove('translate-x-full');
+		mobileMenu?.classList.remove('invisible');
 		mobileMenu?.classList.add('translate-x-0');
 		mobileMenu?.setAttribute('aria-hidden', 'false');
 		menuBackdrop?.classList.remove('hidden');
@@ -125,6 +126,7 @@ const logoDark = "/HS.png";
 
 	const closeMenu = () => {
 		mobileMenu?.classList.add('translate-x-full');
+		mobileMenu?.classList.add('invisible');
 		mobileMenu?.classList.remove('translate-x-0');
 		mobileMenu?.setAttribute('aria-hidden', 'true');
 		menuBackdrop?.classList.add('hidden');

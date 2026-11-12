@@ -69,10 +69,10 @@ const structuredData = {
 ---
 
 <!doctype html>
-<html lang="es" class="m-0 h-full w-full bg-background text-text dark">
+<html lang="es" class="m-0 h-full w-full scroll-pt-16 bg-background text-text dark">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" href="/favicon.ico" />
 		<link rel="canonical" href={canonicalURL.href} />
 		<link rel="sitemap" href="/sitemap-index.xml" />
@@ -117,7 +117,7 @@ const structuredData = {
 			})();
 		</script>
 	</head>
-	<body class="m-0 h-full w-full">
+	<body class="m-0 h-full w-full overflow-x-clip">
 		<slot />
 	</body>
 </html>
