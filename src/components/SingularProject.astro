@@ -7,7 +7,7 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { name, description, tech } = entry.data;
+const { name, description, tech, url, image } = entry.data;
 
 const technologies = tech.map((techName) => {
   if (!isTechName(techName)) {
@@ -21,22 +21,39 @@ const technologies = tech.map((techName) => {
 const hasBody = Boolean(entry.body?.trim());
 const { Content } = hasBody ? await render(entry) : { Content: null };
 ---
-<article class="flex flex-col space-y-3 mx-2 my-4 rounded-md p-4 bg-linear-to-b from-background to-background-secondary">
-  <h3 class="text-lg font-bold text-balance text-primary">{name}</h3>
-  <p>{description}</p>
-  {hasBody && Content ? (
-    <div class="cv-prose text-sm">
-      <Content />
-    </div>
-  ) : null}
-  <ul class="flex flex-wrap gap-3" aria-label="Tecnologías">
-    {technologies.map((item) => (
-      <li class="flex items-center gap-1">
-        <span class="w-6 h-6" aria-hidden="true">
-          <Fragment set:html={item.logo} />
-        </span>
-        <span class="text-xs">{item.name}</span>
-      </li>
-    ))}
-  </ul>
+<article class="grid grid-cols-1 gap-4 md:grid-cols-2 mx-auto px-4 pb-16 bg-linear-to-b from-background to-background-secondary">
+  <section class="flex flex-col gap-2">
+    {image && (
+      <img src={image} alt={name} class="rounded-md" />
+    )}
+  </section>
+  <section class="flex flex-col gap-2">
+    <h3 class="text-lg font-bold text-balance text-primary">{name}</h3>
+    <p>{description}</p>
+    {hasBody && Content ? (
+      <div class="cv-prose text-sm">
+        <Content />
+      </div>
+    ) : null}
+    <ul class="flex flex-wrap gap-3" aria-label="Tecnologías">
+      {technologies.map((item) => (
+        <li class="flex items-center gap-1">
+          <span class="w-6 h-6" aria-hidden="true">
+            <Fragment set:html={item.logo} />
+          </span>
+          <span class="text-xs">{item.name}</span>
+        </li>
+      ))}
+    </ul>
+    {url && (
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-blue-500 hover:text-blue-700 visited:text-purple-500"
+      >
+        {`Ver proyecto en ${new URL(url).hostname}`}
+      </a>
+    )}
+  </section>
 </article>

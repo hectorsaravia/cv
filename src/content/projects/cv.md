@@ -9,4 +9,6 @@ tech:
   - PostgreSQL
   - Prisma Postgres
 order: 1
+url: https://expenses.casimiro.link
+image: /expenses.webp
 ---

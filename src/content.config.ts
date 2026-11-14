@@ -34,6 +34,8 @@ const projects = defineCollection({
     description: z.string(),
     tech: z.array(z.string()).min(1),
     order: z.number(),
+    url: z.url().optional(),
+    image: z.string().optional(),
   }),
 });
 
