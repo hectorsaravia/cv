@@ -30,6 +30,7 @@ import dockerLogo from "../icons/docker.svg?raw";
 import githubActionsLogo from "../icons/githubactions.svg?raw";
 import postmanLogo from "../icons/postman.svg?raw";
 import gitlabLogo from "../icons/gitlab.svg?raw";
+import threejsLogo from "../icons/threejs.svg?raw";
 
 /**
  * Fuente única de tecnologías: la usa la sección Habilidades (por categoría)
@@ -60,6 +61,7 @@ export const skillCategories = [
       { name: "Astro", logo: astroLogo },
       { name: "Next.js", logo: nextLogo },
       { name: "Nuxt.js", logo: nuxtLogo },
+      { name: "Three.js", logo: threejsLogo },
     ],
   },
   {
