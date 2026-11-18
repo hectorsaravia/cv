@@ -24,6 +24,6 @@
     "prettier": "3.9.6",
     "prettier-plugin-astro": "1.1.1",
     "typescript": "^6.0.3",
-    "wrangler": "^4.160.1"
+    "wrangler": "^4.162.0"
   }
 }
